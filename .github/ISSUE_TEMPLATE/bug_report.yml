@@ -1,0 +1,73 @@
+name: 🐛 Bug report
+description: Something in Celerium.DarkWebID does not work as expected
+title: "[Bug]: "
+labels: ["type: bug"]
+assignees:
+  - Celerium
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please **redact API keys, tokens, passwords, & customer data** from everything you paste. Report security vulnerabilities privately, see the [security policy](https://github.com/Celerium/Celerium.DarkWebID/security/policy).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what happened, & what did you expect to happen instead?
+      placeholder: "I ran Get-... with ... & got an error instead of ..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The commands or the smallest script that reproduces the problem.
+      render: powershell
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or output
+      description: Paste the relevant error message or output. Tip, `$Error[0] | Format-List * -Force` shows the full error.
+      render: powershell
+    validations:
+      required: false
+  - type: input
+    id: module-version
+    attributes:
+      label: Module version
+      description: "The output of: (Get-Module -Name Celerium.DarkWebID -ListAvailable).Version"
+      placeholder: "Example: 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: powershell-version
+    attributes:
+      label: PowerShell version
+      options:
+        - PowerShell 7+
+        - Windows PowerShell 5.1
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the [existing issues](https://github.com/Celerium/Celerium.DarkWebID/issues) & this has not been reported yet
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/Celerium/Celerium.DarkWebID/blob/main/.github/CODE_OF_CONDUCT.md)
+          required: true

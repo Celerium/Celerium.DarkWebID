@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Project documentation
+    url: https://celerium.github.io/Celerium.DarkWebID/
+    about: Guides & the help for every command of Celerium.DarkWebID
+  - name: 🔌 Dark Web ID API documentation
+    url: https://secure.darkwebid.com/api
+    about: The documentation of the Dark Web ID API that Celerium.DarkWebID uses (login required)
+  - name: 🔌 Kaseya help, API access
+    url: https://help.darkwebid.kaseya.com/help/Content/how-to/how-can-i-enable-api-access-for-id-agent.html
+    about: How to enable the API access of Dark Web ID
+  - name: 🌐 Celerium website
+    url: https://celerium.org
+    about: More PowerShell modules & projects by Celerium

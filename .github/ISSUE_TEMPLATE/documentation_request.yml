@@ -1,0 +1,26 @@
+name: 📝 Documentation request
+description: Report missing, unclear, or incorrect documentation for Celerium.DarkWebID
+title: "[Docs]: "
+labels: ["type: documentation"]
+assignees:
+  - Celerium
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the documentation! The [online documentation](https://celerium.github.io/Celerium.DarkWebID/) & `Get-Help <CommandName> -Full` are built from the same comment-based help.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the documentation?
+      description: The command name, page URL, or file that needs to change.
+      placeholder: "Example: Get-... or https://celerium.github.io/Celerium.DarkWebID/..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing, unclear, or incorrect?
+      description: Describe what should be added or changed. A suggested wording or example is welcome.
+    validations:
+      required: true

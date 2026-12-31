@@ -1,0 +1,40 @@
+name: 🚀 Feature request
+description: Suggest a new feature or an improvement for Celerium.DarkWebID
+title: "[Feature]: "
+labels: ["type: feature request"]
+assignees:
+  - Celerium
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! A short description of the problem you want to solve helps the most.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to do, & what is missing or difficult today?
+      placeholder: "I want to ... but currently ..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: Describe the command, parameter, or behavior you would like. An example of how you would use it is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or additional context
+      description: Optional. Workarounds you use today, links to the API documentation, or anything else that helps.
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the [existing issues](https://github.com/Celerium/Celerium.DarkWebID/issues) & this has not been requested yet
+          required: true

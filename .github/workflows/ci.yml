@@ -1,0 +1,132 @@
+name: CI
+
+# Builds the module, then runs the Pester tests against both the source & the built module on
+#   - Windows PowerShell 5.1
+#   - PowerShell 7+ on Windows, Linux, & macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  manifest:
+    name: Module manifest is up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Verify the NestedModules, FunctionsToExport, & AliasesToExport of the manifest
+        run: ./build/Update-ModuleManifestExports.ps1 -Check
+
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Windows PowerShell 5.1', os: windows-latest, shell: powershell,  id: windows-ps51 }
+          - { name: 'Windows PowerShell 7+',  os: windows-latest, shell: pwsh,        id: windows-pwsh }
+          - { name: 'Linux PowerShell 7+',    os: ubuntu-latest,  shell: pwsh,        id: linux-pwsh }
+          - { name: 'macOS PowerShell 7+',    os: macos-latest,   shell: pwsh,        id: macos-pwsh }
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Show PowerShell version
+        run: $PSVersionTable | Out-String
+
+      - name: Get the module version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.DarkWebID/Celerium.DarkWebID.psd1).ModuleVersion
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+
+      - name: Install prerequisites
+        run: ./build/Install-Prerequisites.ps1 -Verbose
+
+      - name: Test the source module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget notBuilt
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
+
+      - name: Test the built module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget built
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.id }}
+          path: build/*_Results.xml
+          if-no-files-found: warn
+
+      - name: Upload the built module
+        if: matrix.id == 'linux-pwsh'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Celerium.DarkWebID-${{ env.MODULE_VERSION }}
+          path: build/Celerium.DarkWebID/${{ env.MODULE_VERSION }}
+          if-no-files-found: error
+
+  live:
+    name: Live tests (read-only, manual)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The unauthenticated checks always run, the other live tests are skipped when the variable & secret are not set
+    # DarkWebID_API_KEY is the Dark Web ID specific password of the user
+    # Dark Web ID only accepts requests from an IPv4 address in the IP whitelist of the user. The IP addresses of
+    # GitHub hosted runners change, so they normally only run the unauthenticated checks. Use the variable & secret
+    # with a runner that has a whitelisted address, such as a self hosted runner
+    env:
+      DarkWebID_USER_NAME: ${{ vars.DarkWebID_USER_NAME }}
+      DarkWebID_API_KEY: ${{ secrets.DarkWebID_API_KEY }}
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the module version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.DarkWebID/Celerium.DarkWebID.psd1).ModuleVersion
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+
+      - name: Install prerequisites
+        run: ./build/Install-Prerequisites.ps1 -Verbose
+
+      - name: Run the live tests against the DarkWebID API
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget notBuilt -IncludeTag Live -ExcludeTag Online
+
+      - name: Upload live test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-live
+          path: build/*_Results.xml
+          if-no-files-found: warn

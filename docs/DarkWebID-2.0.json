@@ -1,0 +1,3598 @@
+{
+  "info": {
+    "title": "Dark Web ID",
+    "description": "Provides access to the web services of Dark Web ID. Access to the services is authenticated through <a href=\"https://en.wikipedia.org/wiki/Basic_access_authentication#Client_side\" target=\"_blank\">Basic Authentication</a> as well as IP whitelisting. For assistance accessing the services, please contact <a href=\"mailto:support@darkwebid.com\">support@darkwebid.com</a>",
+    "version": "2.0"
+  },
+  "host": "secure.darkwebid.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/services/organization.json": {
+      "get": {
+        "operationId": "organization-index",
+        "tags": [
+          "organization"
+        ],
+        "parameters": [
+          {
+            "name": "sort",
+            "description": "Property by which to sort the results",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "industry",
+              "compromise_count",
+              "title",
+              "uuid"
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction of sort. Has no effect unless a sort is specified",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "default": "ASC"
+          },
+          {
+            "name": "page",
+            "description": "Page of search results to return. Default is 0 (the first page)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 200
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of organizations for the current user",
+            "schema": {
+              "$ref": "#/definitions/OrganizationList"
+            },
+            "examples": {
+              "self": "https://site/organization.json",
+              "first": "https://site/organization.json?page=0",
+              "last": "https://site/organization.json?page=0",
+              "list": [
+                {
+                  "industry": "Energy & Transportation",
+                  "ip_addresses": [],
+                  "email_domains": [
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                      "search_value": "@website.com"
+                    },
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                      "search_value": "@anotherwebsite.com"
+                    }
+                  ],
+                  "email_addresses": [
+                    {
+                      "type": "email",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3303",
+                      "search_value": "emailaddress@emailprovider.com"
+                    }
+                  ],
+                  "compromise_count": "18463",
+                  "notification_preferences": "never",
+                  "clean_bill_of_health_email_enabled": true,
+                  "clean_bill_of_health_email_destinations": [
+                    "emailaddress@emailprovider.com",
+                    "emailaddress+2@emailprovider.com"
+                  ],
+                  "clean_bill_of_health_email_reply_to": "emailaddress@emailprovider.com",
+                  "notification_email_addresses": [
+                    "emailaddress@emailprovider.com",
+                    "emailaddress+2@emailprovider.com"
+                  ],
+                  "title": "Site, LLC",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3304"
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/organization/{uuid}.json": {
+      "get": {
+        "operationId": "organization-get",
+        "tags": [
+          "organization"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "description": "UUID property for the organization to fetch",
+            "in": "path",
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/i",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An organization",
+            "schema": {
+              "$ref": "#/definitions/Organization"
+            },
+            "examples": {
+              "industry": "Energy & Transportation",
+              "ip_addresses": [],
+              "email_domains": [
+                {
+                  "type": "domain",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                  "search_value": "@website.com"
+                },
+                {
+                  "type": "domain",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                  "search_value": "@anotherwebsite.com"
+                }
+              ],
+              "email_addresses": [
+                {
+                  "type": "email",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3304",
+                  "search_value": "emailaddress@emailprovider.com"
+                }
+              ],
+              "compromise_count": "18463",
+              "notification_preferences": "never",
+              "clean_bill_of_health_email_enabled": true,
+              "clean_bill_of_health_email_destinations": [
+                "emailaddress@emailprovider.com",
+                "emailaddress+2@emailprovider.com"
+              ],
+              "clean_bill_of_health_email_reply_to": "emailaddress@emailprovider.com",
+              "notification_email_addresses": [
+                "emailaddress@emailprovider.com",
+                "emailaddress+2@emailprovider.com"
+              ],
+              "title": "Site, LLC",
+              "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3305"
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/supplychain.json": {
+      "get": {
+        "operationId": "supplychain-index",
+        "tags": [
+          "supplychain"
+        ],
+        "parameters": [
+          {
+            "name": "sort",
+            "description": "Property by which to sort the results",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "field_ip_addresses",
+              "field_email_domains",
+              "field_industry",
+              "field_supply_org_type",
+              "field_compromise_count",
+              "title",
+              "uuid"
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction of sort. Has no effect unless a sort is specified",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "default": "ASC"
+          },
+          {
+            "name": "page",
+            "description": "Page of search results to return. Default is 0 (the first page)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 200
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of supply chain companies for the current user",
+            "schema": {
+              "$ref": "#/definitions/SupplyChainList"
+            },
+            "examples": {
+              "self": "https://site/supplychain.json?page=2",
+              "first": "https://site/supplychain.json?page=0",
+              "last": "https://site/supplychain.json?page=5",
+              "prev": "https://site/supplychain.json?page=1",
+              "next": "https://site/supplychain.json?page=3",
+              "list": [
+                {
+                  "field_supply_org_type": "Customer",
+                  "field_ip_addresses": [],
+                  "field_email_domains": [
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                      "search_value": "@website.com"
+                    },
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                      "search_value": "@anotherwebsite.com"
+                    }
+                  ],
+                  "field_compromise_count": "18463",
+                  "title": "Site, LLC",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3303"
+                },
+                {
+                  "field_industry": "Aerospace & Defense",
+                  "field_supply_org_type": "Affiliate",
+                  "field_ip_addresses": [],
+                  "field_email_domains": [
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3304",
+                      "search_value": "@test.com"
+                    },
+                    {
+                      "type": "domain",
+                      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3305",
+                      "search_value": "@secure.test.com"
+                    }
+                  ],
+                  "field_compromise_count": "14",
+                  "title": "Test.com",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3306"
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/supplychain/{uuid}.json": {
+      "get": {
+        "operationId": "supplychain-get",
+        "tags": [
+          "supplychain"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "description": "UUID property for the supply chain organization to fetch",
+            "in": "path",
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/i",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A supply chain",
+            "schema": {
+              "$ref": "#/definitions/SupplyChain"
+            },
+            "examples": {
+              "field_industry": "Aerospace & Defense",
+              "field_supply_org_type": "Affiliate",
+              "field_ip_addresses": [],
+              "field_email_domains": [
+                {
+                  "type": "domain",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                  "search_value": "@test.com"
+                },
+                {
+                  "type": "domain",
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                  "search_value": "@secure.test.com"
+                }
+              ],
+              "field_compromise_count": "14",
+              "title": "Test.com",
+              "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3303"
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/compromise.json": {
+      "get": {
+        "operationId": "compromise-index",
+        "tags": [
+          "compromise"
+        ],
+        "parameters": [
+          {
+            "name": "sort",
+            "description": "Property by which to sort the results",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "occurred",
+              "detected",
+              "record_type",
+              "source",
+              "origin",
+              "record_status",
+              "compromise",
+              "password_criteria",
+              "search_value",
+              "uuid"
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction of sort. Has no effect unless a sort is specified",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "default": "ASC"
+          },
+          {
+            "name": "page",
+            "description": "Page of search results to return. Default is 0 (the first page)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 200
+          },
+          {
+            "name": "search_record[]",
+            "description": "UUIDs of search feeds by which to filter the compromises",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "organization[]",
+            "description": "UUIDs of organizations by which to filter the compromises",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "beginDate",
+            "description": "Begin date filter for imported date. Format: YYYY-MM-DD HH:MM:SS",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "endDate",
+            "description": "End date filter for imported date. Format: YYYY-MM-DD HH:MM:SS",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of compromises for the current user",
+            "schema": {
+              "$ref": "#/definitions/CompromiseList"
+            },
+            "examples": {
+              "self": "https://site/compromise.json",
+              "first": "https://site/compromise.json?page=0",
+              "last": "https://site/compromise.json?page=102",
+              "next": "https://site/compromise.json?page=1",
+              "list": [
+                {
+                  "occurred": 1384207351,
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                  "record_number": "0123456789abcdef01234567",
+                  "record_type": "domain",
+                  "source": "web page",
+                  "origin": "www.somewhere.net",
+                  "record_status": 0,
+                  "compromise": "breach",
+                  "password_criteria": 1,
+                  "search_value": "user@website.com",
+                  "detected": 1450467754,
+                  "password": "badpassword123",
+                  "search_record": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                  "organization": "3f2504e0-4f89-41d3-9a0c-0305e82c3303",
+                  "password_status_name": "cleartext",
+                  "hash_type": null,
+                  "known_attackers": "Anoynmous",
+                  "target_industries": null,
+                  "reliability_score": 90,
+                  "source_locations": "pastebin.com/XYENfemwR",
+                  "activity_title": null,
+                  "description": null,
+                  "pii_hit": {
+                    "namelast": "Yates",
+                    "addr1": "Some address here",
+                    "phone": "5000000000"
+                  },
+                  "api": true,
+                  "synopsis_id": ""
+                },
+                {
+                  "occurred": 1384207352,
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3304",
+                  "record_number": "0123456789abcdef01234568",
+                  "record_type": "domain",
+                  "source": "web page",
+                  "origin": "www.somewhere.net",
+                  "record_status": 0,
+                  "compromise": "breach",
+                  "password_criteria": 1,
+                  "search_value": "user@website.com",
+                  "detected": 1450467755,
+                  "pii_hit": {
+                    "namefirst": "John",
+                    "namelast": "Smith"
+                  },
+                  "api": false,
+                  "synopsis_id": ""
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/compromise/{uuid}.json": {
+      "get": {
+        "operationId": "compromise-get",
+        "tags": [
+          "compromise"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "description": "UUID property for the Compromise to fetch",
+            "in": "path",
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/i",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A compromise",
+            "schema": {
+              "$ref": "#/definitions/Compromise"
+            },
+            "examples": {
+              "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "occurred": 1384207352,
+              "record_number": "0123456789abcdef01234568",
+              "record_type": "domain",
+              "source": "web page",
+              "origin": "www.somewhere.net",
+              "record_status": 1,
+              "compromise": "breach",
+              "password_criteria": 1,
+              "search_value": "user@website.com",
+              "detected": 1450467755,
+              "password": "hunter1!",
+              "search_record": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+              "organization": "3f2504e0-4f89-41d3-9a0c-0305e82c3303",
+              "password_status_name": "cleartext",
+              "hash_type": null,
+              "known_attackers": "Anoynmous",
+              "target_industries": null,
+              "reliability_score": 90,
+              "source_locations": "pastebin.com/XYENfemwR",
+              "activity_title": null,
+              "description": null,
+              "pii_hit": {
+                "namelast": "Yates",
+                "addr1": "Some address here",
+                "phone": "5000000000"
+              },
+              "api": false,
+              "synopsis_id": ""
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/compromise/{uuid}": {
+      "put": {
+        "operationId": "compromise-put",
+        "tags": [
+          "compromise"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "description": "UUID property for the Compromise to update",
+            "in": "path",
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/i",
+            "required": true
+          },
+          {
+            "name": "record_status",
+            "description": "Status of the compromise. '0' indicates 'New', '1' indicates 'In Progress', '2' indicates 'Resolved' , '3' indicates '3rd Party Tracking', '4' indicates 'Sending to PSA', '5' indicates 'Sending Failed'",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Update compromise status",
+            "schema": {
+              "$ref": "#/definitions/Compromise"
+            },
+            "examples": {
+              "application/json": {
+                "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "occurred": "1384207352",
+                "record_number": "0123456789abcdef01234568",
+                "record_type": "domain",
+                "source": "web page",
+                "origin": "www.somewhere.net",
+                "record_status": "1",
+                "compromise": "breach",
+                "password_criteria": "1",
+                "search_value": "user@website.com",
+                "detected": "1450467755",
+                "password": "hunter1!",
+                "search_record": "3f2504e0-4f89-41d3-9a0c-0305e82c3302",
+                "organization": "3f2504e0-4f89-41d3-9a0c-0305e82c3303",
+                "password_status_name": "cleartext",
+                "hash_type": "NULL",
+                "known_attackers": "Anoynmous",
+                "target_industries": "NULL",
+                "reliability_score": 90,
+                "source_locations": "pastebin.com/XYENfemwR",
+                "activity_title": "NULL",
+                "description": "NULL",
+                "pii_hit": [
+                  "namefirst",
+                  "addr1"
+                ],
+                "api": false
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/user.json": {
+      "get": {
+        "operationId": "user-index",
+        "tags": [
+          "user"
+        ],
+        "parameters": [
+          {
+            "name": "sort",
+            "description": "Property by which to sort the results",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "first_name",
+              "last_name",
+              "phone_number",
+              "country_code",
+              "notification_preferences",
+              "mail",
+              "client_type"
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction of sort. Has no effect unless a sort is specified",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "default": "ASC"
+          },
+          {
+            "name": "page",
+            "description": "Page of search results to return. Default is 0 (the first page)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 200
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of Users",
+            "schema": {
+              "$ref": "#/definitions/UserList"
+            },
+            "examples": {
+              "self": "https://site/user.json",
+              "first": "https://site/user.json?page=0",
+              "last": "https://site/user.json?page=102",
+              "next": "https://site/user.json?page=1",
+              "list": [
+                {
+                  "first_name": "Test",
+                  "last_name": "User",
+                  "phone_number": "2813308004",
+                  "country_code": 1,
+                  "notification_preferences": "dailyAndMonthly",
+                  "mail": "test@test.com",
+                  "active": true,
+                  "roles": [
+                    "api user",
+                    "owner"
+                  ]
+                },
+                {
+                  "first_name": "Testing",
+                  "last_name": "User 2",
+                  "phone_number": "2813308005",
+                  "country_code": 1,
+                  "notification_preferences": "never",
+                  "mail": "test2@test.com",
+                  "active": true,
+                  "roles": [
+                    "api user"
+                  ]
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/user/{uuid}.json": {
+      "get": {
+        "operationId": "user-get",
+        "tags": [
+          "user"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "description": "UUID property for the User to fetch",
+            "in": "path",
+            "type": "string",
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/i",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A User",
+            "schema": {
+              "$ref": "#/definitions/User"
+            },
+            "examples": {
+              "first_name": "Test",
+              "last_name": "User",
+              "phone_number": "2813308004",
+              "country_code": 1,
+              "notification_preferences": "dailyAndMonthly",
+              "mail": "test@test.com",
+              "active": true,
+              "roles": [
+                "api user",
+                "owner"
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/livesearch.json": {
+      "get": {
+        "operationId": "livesearch-index",
+        "tags": [
+          "livesearch"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "description": "Email or domain for livesearch",
+            "in": "query",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of compromises by request for the search value",
+            "schema": {
+              "$ref": "#/definitions/LiveSearchList"
+            },
+            "examples": {
+              "self": "https://site/livesearch.json?page=2",
+              "first": "https://site/livesearch.json?page=0",
+              "last": "https://site/livesearch.json?page=5",
+              "prev": "https://site/livesearch.json?page=1",
+              "next": "https://site/livesearch.json?page=3",
+              "list": [
+                {
+                  "id": 228572,
+                  "sort_date": "2021-12-13T09:45:33.402Z",
+                  "email": "kaela88@example.com",
+                  "password": "0b:($h,+>b",
+                  "domain": "example.com",
+                  "source": "Reduced grid-enabled matrices",
+                  "compromiseType": "breach",
+                  "breach": "Delectus dolorem et officiis enim modi ut",
+                  "hashType": "sha1",
+                  "timeline": {
+                    "found": "2021-12-03T09:45:33.402Z",
+                    "updated": "2021-12-13T09:45:33.402Z",
+                    "created": "2021-12-13T09:45:33.402Z"
+                  },
+                  "hasPii": true,
+                  "pii": [
+                    "namefirst",
+                    "namelast",
+                    "addr1",
+                    "addr2",
+                    "addrcity",
+                    "addrzip",
+                    "addrstate",
+                    "addrcountry",
+                    "phone",
+                    "phone1",
+                    "phone2",
+                    "mmn",
+                    "dob",
+                    "cardtype",
+                    "cardnum",
+                    "passportexpdate",
+                    "passportissuedate"
+                  ],
+                  "package": {
+                    "namefirst": "",
+                    "namelast": "",
+                    "addr1": "",
+                    "addr2": "",
+                    "addrcity": "West Augustusberg",
+                    "addrzip": "",
+                    "addrstate": "Mississippi",
+                    "phone": "",
+                    "dob": ""
+                  }
+                },
+                {
+                  "sort_date": "2021-12-13T09:45:33.401Z",
+                  "email": "kaela88@example.com",
+                  "password": "s*U[ov2{,w",
+                  "domain": "example.com",
+                  "source": "Centralized didactic access",
+                  "compromiseType": "breach",
+                  "breach": "Alias voluptatem ratione nulla et",
+                  "hashType": "sha1",
+                  "timeline": {
+                    "found": "2021-12-03T09:45:33.401Z",
+                    "updated": "2021-12-13T09:45:33.401Z",
+                    "created": "2021-12-13T09:45:33.401Z"
+                  },
+                  "hasPii": true,
+                  "pii": [
+                    "namefirst",
+                    "namelast",
+                    "addr1",
+                    "addr2",
+                    "addrcity",
+                    "addrzip",
+                    "addrstate",
+                    "addrcountry",
+                    "phone",
+                    "phone1",
+                    "phone2",
+                    "mmn",
+                    "dob",
+                    "cardtype",
+                    "cardnum",
+                    "passportexpdate",
+                    "passportissuedate"
+                  ],
+                  "package": {
+                    "namefirst": "Liam",
+                    "namelast": "Goodwin",
+                    "addr1": "",
+                    "addr2": "Suite 325",
+                    "addrcity": "North Braden",
+                    "addrzip": "03649",
+                    "addrstate": "",
+                    "phone": "1-585-817-3711",
+                    "dob": "1983-08-17"
+                  }
+                }
+              ]
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/organization": {
+      "post": {
+        "operationId": "v2-organization-create",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Create organization",
+        "description": "Provisions a new organization",
+        "parameters": [
+          {
+            "name": "title",
+            "description": "Organization name (Max: 128)",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "industry",
+            "description": "Industry: 0 Aerospace & Defense, 1 Business & Professional Services, 2 Construction & Engineering, 3 Education & Research, 4 Energy & Transportation, 5 Federal Government, 6 Finance & Insurance, 7 High-Tech & IT, 8 Hospitality, 9 Legal, 10 Manufacturing, 11 Media & Entertainment, 12 Medical & Healthcare, 13 Non-Profit Organization, 14 Pharmaceutical, 15 Retail & eCommerce, 16 Service Provider, 17 State/Local Government, 18 Systems Integrator, 19 Wireless Industry, 20 Other",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "employee_count",
+            "description": "Employee count: 0 = 1-10, 1 = 11-50, 2 = 51-100, 3 = 101-250, 4 = 251+",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "subscriptions",
+            "description": "Subscription flags. Only `supply_chain` can be set, and only if the caller's own subscription access permits it. Effective November 5, 2026, BullPhish ID subscriptions cannot be set through the API: `bullphish_simulation` and `bullphish_training` are ignored, and a new SMB is created with both off",
+            "in": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/OrganizationSubscriptionsRequest"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationResponse"
+            },
+            "examples": {
+              "data": {
+                "id": 123,
+                "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "title": "My organization name",
+                "status": true,
+                "industry": 7,
+                "employee_count": 0,
+                "subscriptions": {
+                  "supply_chain": false,
+                  "bullphish_simulation": false,
+                  "bullphish_training": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "get": {
+        "operationId": "v2-organization-index",
+        "tags": [
+          "organization"
+        ],
+        "summary": "List organizations",
+        "description": "Retrieves a paginated, alphabetically sorted list of organizations directly managed by API user",
+        "parameters": [
+          {
+            "name": "page",
+            "description": "Page of results to return (Default: 1)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 1
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Default: 100; Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationListResponse"
+            },
+            "examples": {
+              "data": [
+                {
+                  "id": 123,
+                  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                  "title": "Acme",
+                  "status": true,
+                  "industry": 7,
+                  "employee_count": 0,
+                  "subscriptions": {
+                    "supply_chain": false,
+                    "bullphish_simulation": false,
+                    "bullphish_training": false
+                  }
+                }
+              ],
+              "meta": {
+                "current_page": 1,
+                "last_page": 1,
+                "per_page": 100,
+                "total": 1
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/organization/{organization_id}": {
+      "patch": {
+        "operationId": "v2-organization-update",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Update organization",
+        "description": "Updates only the supplied fields of an organization. At least one field must be provided",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "title",
+            "description": "Organization name (Max: 128)",
+            "in": "body",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "industry",
+            "description": "Industry: 0 Aerospace & Defense, 1 Business & Professional Services, 2 Construction & Engineering, 3 Education & Research, 4 Energy & Transportation, 5 Federal Government, 6 Finance & Insurance, 7 High-Tech & IT, 8 Hospitality, 9 Legal, 10 Manufacturing, 11 Media & Entertainment, 12 Medical & Healthcare, 13 Non-Profit Organization, 14 Pharmaceutical, 15 Retail & eCommerce, 16 Service Provider, 17 State/Local Government, 18 Systems Integrator, 19 Wireless Industry, 20 Other",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": false
+          },
+          {
+            "name": "employee_count",
+            "description": "Employee count: 0 = 1-10, 1 = 11-50, 2 = 51-100, 3 = 101-250, 4 = 251+",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "status",
+            "description": "Organization status",
+            "in": "body",
+            "type": "boolean",
+            "required": false
+          },
+          {
+            "name": "subscriptions",
+            "description": "Subscription flags. Only `supply_chain` can be set, and only if the caller's own subscription access permits it. Effective November 5, 2026, BullPhish ID subscriptions cannot be set through the API: `bullphish_simulation` and `bullphish_training` are ignored; a request that contains only them is rejected with 422",
+            "in": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/OrganizationSubscriptionsRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationResponse"
+            },
+            "examples": {
+              "data": {
+                "id": 123,
+                "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "title": "My organization name",
+                "status": true,
+                "industry": 7,
+                "employee_count": 0,
+                "subscriptions": {
+                  "supply_chain": false,
+                  "bullphish_simulation": false,
+                  "bullphish_training": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "operationId": "v2-organization-delete",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Delete organization",
+        "description": "Executes a permanent, deletion of the specified organization. This operation is idempotent, returning a 204 status even if the organization does not exist or is outside the caller's scope",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/organization/notification/{organization_id}": {
+      "get": {
+        "operationId": "v2-organization-notification-show",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Get notification preferences",
+        "description": "Retrieves the notification preferences for a specified organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationNotificationPreferences"
+            },
+            "examples": {
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "notification_preference": 0,
+              "notification_date_format": 0,
+              "notification_email_addresses": [
+                "alerts@example.com"
+              ],
+              "clean_bill_email": true,
+              "clean_bill_email_addresses": [
+                "clean@example.com"
+              ],
+              "clean_bill_email_reply_to": "replyto@example.com"
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "operationId": "v2-organization-notification-upsert",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Upsert notification preferences",
+        "description": "Performs an upsert operation to completely replace the existing notification preferences for a specific organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "notification_preference",
+            "description": "Notification preference: 0 = never, 1 = monthly, 2 = daily & monthly",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "notification_date_format",
+            "description": "Date format: 0 = m/d/y, 1 = d-m-Y. Required when notification_preference is 1 or 2, or when clean_bill_email is true",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "enum": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "notification_email_addresses",
+            "description": "Notification email addresses. Required when notification_preference is 1 or 2",
+            "in": "body",
+            "type": "array",
+            "required": false,
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clean_bill_email",
+            "description": "Enable Clean Bill of Health emails",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "clean_bill_email_addresses",
+            "description": "Clean Bill of Health destination emails. Required when clean_bill_email is true",
+            "in": "body",
+            "type": "array",
+            "required": false,
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clean_bill_email_reply_to",
+            "description": "Clean Bill of Health reply-to email",
+            "in": "body",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationNotificationPreferences"
+            },
+            "examples": {
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "notification_preference": 0,
+              "notification_date_format": 0,
+              "notification_email_addresses": [
+                "alerts@example.com"
+              ],
+              "clean_bill_email": true,
+              "clean_bill_email_addresses": [
+                "clean@example.com"
+              ],
+              "clean_bill_email_reply_to": "replyto@example.com"
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/organization/reporting-preferences/{organization_id}": {
+      "get": {
+        "operationId": "v2-organization-reporting-preferences-show",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Get reporting preferences",
+        "description": "Retrieves the report-content preferences for a specified organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingPreferencesResponse"
+            },
+            "examples": {
+              "data": {
+                "organization_id": 123,
+                "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "date_format": 0,
+                "dw_executive_summary": true,
+                "dw_benchmark_averages": true,
+                "dw_monitoring": true,
+                "dw_organizational_compromises": true,
+                "dw_breaches": true,
+                "darkweb_benefits": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "operationId": "v2-organization-reporting-preferences-upsert",
+        "tags": [
+          "organization"
+        ],
+        "summary": "Upsert reporting preferences",
+        "description": "Upserts the report-content preferences for a direct organization. The request operates as a full replacement, requiring all fields to be included in every call. Returns 201 on creation and 200 on subsequent updates",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "date_format",
+            "description": "Date format: 0 = m/d/y, 1 = d-m-Y",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "dw_executive_summary",
+            "description": "Include Dark Web ID Executive Summary page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "dw_benchmark_averages",
+            "description": "Include Benchmark Averages page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "dw_monitoring",
+            "description": "Include Monitoring page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "dw_organizational_compromises",
+            "description": "Include Organizational Compromises page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "dw_breaches",
+            "description": "Include Breaches page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "darkweb_benefits",
+            "description": "Include Benefits page in the generated report",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingPreferencesResponse"
+            },
+            "examples": {
+              "data": {
+                "organization_id": 123,
+                "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "date_format": 0,
+                "dw_executive_summary": true,
+                "dw_benchmark_averages": true,
+                "dw_monitoring": true,
+                "dw_organizational_compromises": true,
+                "dw_breaches": true,
+                "darkweb_benefits": true
+              }
+            }
+          },
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingPreferencesResponse"
+            },
+            "examples": {
+              "data": {
+                "organization_id": 123,
+                "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "date_format": 0,
+                "dw_executive_summary": true,
+                "dw_benchmark_averages": true,
+                "dw_monitoring": true,
+                "dw_organizational_compromises": true,
+                "dw_breaches": true,
+                "darkweb_benefits": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/organization/{organization_id}/user": {
+      "get": {
+        "operationId": "v2-organization-user-index",
+        "tags": [
+          "user"
+        ],
+        "summary": "List users of an organization",
+        "description": "Retrieves a paginated list of the users for a specified organization, ordered by user id",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "page",
+            "description": "Page of results to return (Default: 1)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 1
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Default: 100; Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UserListResponse"
+            },
+            "examples": {
+              "data": [
+                {
+                  "id": 123,
+                  "uuid": "5c76f1f3-f2a1-47fd-8c8c-c653c3683876",
+                  "organization_id": 123,
+                  "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                  "first_name": "John",
+                  "last_name": "Doe",
+                  "email": "user@example.com",
+                  "roles": [
+                    1
+                  ],
+                  "status": true
+                }
+              ],
+              "meta": {
+                "current_page": 1,
+                "last_page": 3,
+                "per_page": 100,
+                "total": 250
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/user": {
+      "post": {
+        "operationId": "v2-user-create",
+        "tags": [
+          "user"
+        ],
+        "summary": "Create user",
+        "description": "Provisions a new user within a direct-child organization and automatically triggers a welcome email containing an activation link. Note: The email and organization fields are immutable after creation. Note: This is only applicable for Organization user. Partner Users are not yet supported",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "first_name",
+            "description": "First name (Max: 191)",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "last_name",
+            "description": "Last name (Max: 191)",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "email",
+            "description": "Email address. Must be unique (Max: 191)",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "roles",
+            "description": "Exactly one role: 0 = Standard user, 1 = Privileged user",
+            "in": "body",
+            "type": "array",
+            "required": true,
+            "items": {
+              "type": "integer"
+            },
+            "enum": [
+              0,
+              1
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/UserResponse"
+            },
+            "examples": {
+              "data": {
+                "id": 123,
+                "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "organization_id": 123,
+                "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "first_name": "John",
+                "last_name": "Doe",
+                "email": "user@example.com",
+                "roles": [
+                  0
+                ],
+                "status": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/user/{user_id}": {
+      "patch": {
+        "operationId": "v2-user-update",
+        "tags": [
+          "user"
+        ],
+        "summary": "Update user",
+        "description": "Partially updates an existing user's profile within a direct-child organization. Note: The payload must include at least one valid update field. Note: This is only applicable for Organization user. Partner Users are not yet supported",
+        "parameters": [
+          {
+            "name": "user_id",
+            "description": "User id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "first_name",
+            "description": "First name (Max: 191)",
+            "in": "body",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "last_name",
+            "description": "Last name (Max: 191)",
+            "in": "body",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "roles",
+            "description": "Exactly one role: 0 = Standard user, 1 = Privileged user",
+            "in": "body",
+            "type": "array",
+            "required": false,
+            "items": {
+              "type": "integer"
+            },
+            "enum": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "status",
+            "description": "User status",
+            "in": "body",
+            "type": "boolean",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UserResponse"
+            },
+            "examples": {
+              "data": {
+                "id": 123,
+                "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "organization_id": 123,
+                "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+                "first_name": "John",
+                "last_name": "Doe",
+                "email": "user@example.com",
+                "roles": [
+                  0
+                ],
+                "status": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "operationId": "v2-user-delete",
+        "tags": [
+          "user"
+        ],
+        "summary": "Delete user",
+        "description": "Permanently removes a user from a direct-child organization. This operation is idempotent, returning 204 if the user is not found or is outside the caller's scope. Note: This is only applicable for Organization user. Partner Users are not yet supported",
+        "parameters": [
+          {
+            "name": "user_id",
+            "description": "User id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/user/{user_id}/preferences": {
+      "get": {
+        "operationId": "v2-user-preferences-show",
+        "tags": [
+          "user"
+        ],
+        "summary": "Get a user's notification preference and date format",
+        "description": "Retrieves the notification frequency and date formatting preferences for a specified user",
+        "parameters": [
+          {
+            "name": "user_id",
+            "description": "User id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UserPreferencesResponse"
+            },
+            "examples": {
+              "data": {
+                "user_id": 12345,
+                "user_uuid": "5c76f1f3-f2a1-47fd-8c8c-c653c3683876",
+                "notification_preference": 2,
+                "date_format": 0
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "operationId": "v2-user-preferences-update",
+        "tags": [
+          "user"
+        ],
+        "summary": "Update a user's notification preference and date format",
+        "description": "Modifies the notification frequency and date formatting preferences for a specified user. Note: This is only applicable for Organization user. Partner Users are not yet supported",
+        "parameters": [
+          {
+            "name": "user_id",
+            "description": "User id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "notification_preference",
+            "description": "Notification preference: 0 = never, 1 = monthly, 2 = daily & monthly",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "date_format",
+            "description": "Date format: 0 = m/d/y, 1 = d-m-Y",
+            "in": "body",
+            "type": "integer",
+            "format": "int32",
+            "required": true,
+            "enum": [
+              0,
+              1
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UserPreferencesResponse"
+            },
+            "examples": {
+              "data": {
+                "user_id": 12345,
+                "user_uuid": "5c76f1f3-f2a1-47fd-8c8c-c653c3683876",
+                "notification_preference": 2,
+                "date_format": 0
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/reporting/{organization_id}": {
+      "get": {
+        "operationId": "v2-reporting-show",
+        "tags": [
+          "reporting"
+        ],
+        "summary": "Get automated report delivery configuration",
+        "description": "Retrieves the automated report delivery configuration for a specified organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingConfig"
+            },
+            "examples": {
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "recipients": [
+                "recipient@example.com"
+              ],
+              "subject": "Your [report_type] dark web report for [start_date]",
+              "body": "SGVsbG8sIHlvdXIgcmVwb3J0IGlzIHJlYWR5OiBbbGlua10=",
+              "monthly": true,
+              "quarterly": false
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "operationId": "v2-reporting-upsert",
+        "tags": [
+          "reporting"
+        ],
+        "summary": "Upsert automated report delivery configuration",
+        "description": "Configures or fully replaces the automated email reporting schedule and custom delivery templates for a specified organization. Performs an upsert operation to manage automated report configurations, returning a 201 Created status for the initial setup and a 200 OK for all subsequent updates. The request payload requires the email body to be a strictly Base64-encoded string, while the subject line accepts dynamic template tags (e.g., [report_type], [start_date], [end_date], and [link]) that the system resolves at the time of sending",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "recipients",
+            "description": "Recipient email addresses (at least one)",
+            "in": "body",
+            "type": "array",
+            "required": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "description": "Email subject. Supports dynamic template tags",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "body",
+            "description": "Base64-encoded email body. Supports dynamic template tags",
+            "in": "body",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "monthly",
+            "description": "Enable monthly report delivery",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "name": "quarterly",
+            "description": "Enable quarterly report delivery",
+            "in": "body",
+            "type": "boolean",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingConfig"
+            },
+            "examples": {
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "recipients": [
+                "recipient@example.com"
+              ],
+              "subject": "Your [report_type] dark web report for [start_date]",
+              "body": "SGVsbG8sIHlvdXIgcmVwb3J0IGlzIHJlYWR5OiBbbGlua10=",
+              "monthly": true,
+              "quarterly": false
+            }
+          },
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/OrganizationReportingConfig"
+            },
+            "examples": {
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+              "recipients": [
+                "recipient@example.com"
+              ],
+              "subject": "Your [report_type] dark web report for [start_date]",
+              "body": "SGVsbG8sIHlvdXIgcmVwb3J0IGlzIHJlYWR5OiBbbGlua10=",
+              "monthly": true,
+              "quarterly": false
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/monitor/{organization_id}/domain": {
+      "get": {
+        "operationId": "v2-monitor-domain-index",
+        "tags": [
+          "monitor"
+        ],
+        "summary": "List domain monitors",
+        "description": "Retrieves a paginated list of all domain monitors configured for a specified organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "page",
+            "description": "Page of results to return (Default: 1)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 1
+          },
+          {
+            "name": "limit",
+            "description": "Size of each results page (Default: 100; Max: 200)",
+            "in": "query",
+            "type": "integer",
+            "format": "int32",
+            "required": false,
+            "default": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/DomainMonitorListResponse"
+            },
+            "examples": {
+              "data": [
+                {
+                  "id": "65b37f148ef6d2aa8d03a712",
+                  "uuid": "b382bf1c-32b9-4580-9ede-1f6f19e52311",
+                  "value": "example.com",
+                  "organization_id": 123,
+                  "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                }
+              ],
+              "meta": {
+                "current_page": 1,
+                "last_page": 2,
+                "per_page": 100,
+                "total": 150
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "operationId": "v2-monitor-domain-create",
+        "tags": [
+          "monitor"
+        ],
+        "summary": "Add a domain monitor",
+        "description": "Initiates active monitoring for a specified domain under the organization",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "domain",
+            "description": "Fully qualified domain name, without protocol or path. For example, example.com",
+            "in": "body",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/DomainMonitor"
+            },
+            "examples": {
+              "id": "65b37f148ef6d2aa8d03a712",
+              "uuid": "b382bf1c-32b9-4580-9ede-1f6f19e52311",
+              "value": "example.com",
+              "organization_id": 123,
+              "organization_uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+            }
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "422": {
+            "description": "The request you submitted is invalid"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/services/v2/monitor/{organization_id}/domain/{domain_id}": {
+      "delete": {
+        "operationId": "v2-monitor-domain-delete",
+        "tags": [
+          "monitor"
+        ],
+        "summary": "Remove a domain monitor",
+        "description": "Terminates monitoring for a specified domain and removes it from the organization's active monitor list. All related compromises also removes from the compromise list",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "description": "Organization id",
+            "in": "path",
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          {
+            "name": "domain_id",
+            "description": "Domain monitor id",
+            "in": "path",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized. The Authorization header is missing or the credentials are invalid"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "definitions": {
+    "OrganizationSubscriptionsRequest": {
+      "type": "object",
+      "description": "Subscription flags accepted on write",
+      "properties": {
+        "supply_chain": {
+          "type": "boolean",
+          "description": "Supply Chain subscription status"
+        }
+      }
+    },
+    "OrganizationSubscriptions": {
+      "type": "object",
+      "description": "Subscription flags for an organization",
+      "properties": {
+        "supply_chain": {
+          "type": "boolean",
+          "description": "Supply Chain subscription status"
+        },
+        "bullphish_simulation": {
+          "type": "boolean",
+          "description": "BullPhish simulation subscription status"
+        },
+        "bullphish_training": {
+          "type": "boolean",
+          "description": "BullPhish training subscription status"
+        }
+      }
+    },
+    "Pagination": {
+      "type": "object",
+      "required": [
+        "current_page",
+        "last_page",
+        "per_page",
+        "total"
+      ],
+      "properties": {
+        "current_page": {
+          "type": "integer",
+          "description": "The current page number"
+        },
+        "last_page": {
+          "type": "integer",
+          "description": "The last page number"
+        },
+        "per_page": {
+          "type": "integer",
+          "description": "Number of items per page"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total number of items across all pages"
+        }
+      }
+    },
+    "OrganizationModel": {
+      "type": "object",
+      "required": [
+        "id",
+        "uuid",
+        "title",
+        "status",
+        "industry",
+        "employee_count",
+        "subscriptions"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Organization id"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Organization UUID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Organization name"
+        },
+        "status": {
+          "type": "boolean",
+          "description": "Organization status"
+        },
+        "industry": {
+          "type": "integer",
+          "description": "Industry"
+        },
+        "employee_count": {
+          "type": "integer",
+          "description": "Employee count"
+        },
+        "subscriptions": {
+          "$ref": "#/definitions/OrganizationSubscriptions"
+        }
+      }
+    },
+    "OrganizationResponse": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/OrganizationModel"
+        }
+      }
+    },
+    "OrganizationListResponse": {
+      "type": "object",
+      "required": [
+        "data",
+        "meta"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganizationModel"
+          }
+        },
+        "meta": {
+          "$ref": "#/definitions/Pagination"
+        }
+      }
+    },
+    "OrganizationNotificationPreferences": {
+      "type": "object",
+      "required": [
+        "organization_id",
+        "organization_uuid",
+        "notification_preference",
+        "notification_date_format",
+        "notification_email_addresses",
+        "clean_bill_email",
+        "clean_bill_email_addresses",
+        "clean_bill_email_reply_to"
+      ],
+      "properties": {
+        "organization_id": {
+          "type": "integer",
+          "description": "Organization id"
+        },
+        "organization_uuid": {
+          "type": "string",
+          "description": "Organization UUID"
+        },
+        "notification_preference": {
+          "type": "integer",
+          "description": "Notification preferences. 0 = never, 1 = monthly, 2 = daily & monthly"
+        },
+        "notification_date_format": {
+          "type": "integer",
+          "description": "Notification date format. 0 = m/d/y, 1 = d-m-Y"
+        },
+        "notification_email_addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Notification recipient emails"
+        },
+        "clean_bill_email": {
+          "type": "boolean",
+          "description": "Clean Bill of Health emails enabled"
+        },
+        "clean_bill_email_addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Clean Bill of Health recipient emails"
+        },
+        "clean_bill_email_reply_to": {
+          "type": "string",
+          "nullable": true,
+          "description": "Clean Bill of Health reply-to address"
+        }
+      }
+    },
+    "OrganizationReportingPreferences": {
+      "type": "object",
+      "required": [
+        "organization_id",
+        "organization_uuid",
+        "date_format",
+        "dw_executive_summary",
+        "dw_benchmark_averages",
+        "dw_monitoring",
+        "dw_organizational_compromises",
+        "dw_breaches",
+        "darkweb_benefits"
+      ],
+      "properties": {
+        "organization_id": {
+          "type": "integer",
+          "description": "Organization id",
+          "example": 123
+        },
+        "organization_uuid": {
+          "type": "string",
+          "description": "Organization UUID",
+          "example": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+        },
+        "date_format": {
+          "type": "integer",
+          "description": "Date format: 0 = m/d/y, 1 = d-m-Y",
+          "example": 0
+        },
+        "dw_executive_summary": {
+          "type": "boolean",
+          "description": "Include Dark Web ID Executive Summary page in the generated report",
+          "example": true
+        },
+        "dw_benchmark_averages": {
+          "type": "boolean",
+          "description": "Include Benchmark Averages page in the generated report",
+          "example": true
+        },
+        "dw_monitoring": {
+          "type": "boolean",
+          "description": "Include Monitoring page in the generated report",
+          "example": true
+        },
+        "dw_organizational_compromises": {
+          "type": "boolean",
+          "description": "Include Organizational Compromises page in the generated report",
+          "example": true
+        },
+        "dw_breaches": {
+          "type": "boolean",
+          "description": "Include Breaches page in the generated report",
+          "example": true
+        },
+        "darkweb_benefits": {
+          "type": "boolean",
+          "description": "Include Benefits page in the generated report",
+          "example": true
+        }
+      }
+    },
+    "OrganizationReportingPreferencesResponse": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/OrganizationReportingPreferences"
+        }
+      }
+    },
+    "UserModel": {
+      "type": "object",
+      "required": [
+        "id",
+        "uuid",
+        "organization_id",
+        "organization_uuid",
+        "first_name",
+        "last_name",
+        "email",
+        "roles",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "User id"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "User UUID"
+        },
+        "organization_id": {
+          "type": "integer",
+          "description": "Organization id"
+        },
+        "organization_uuid": {
+          "type": "string",
+          "description": "Organization UUID"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "First name"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "User roles. 0 = Standard user, 1 = Privileged user"
+        },
+        "status": {
+          "type": "boolean",
+          "description": "User status"
+        }
+      }
+    },
+    "UserResponse": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/UserModel"
+        }
+      }
+    },
+    "UserListResponse": {
+      "type": "object",
+      "required": [
+        "data",
+        "meta"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/UserModel"
+          }
+        },
+        "meta": {
+          "$ref": "#/definitions/Pagination"
+        }
+      }
+    },
+    "UserPreferences": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "user_uuid",
+        "notification_preference",
+        "date_format"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "description": "User id"
+        },
+        "user_uuid": {
+          "type": "string",
+          "description": "User UUID"
+        },
+        "notification_preference": {
+          "type": "integer",
+          "description": "Notification preference: 0 = never, 1 = monthly, 2 = daily & monthly"
+        },
+        "date_format": {
+          "type": "integer",
+          "description": "Date format: 0 = m/d/y, 1 = d-m-Y"
+        }
+      }
+    },
+    "UserPreferencesResponse": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/UserPreferences"
+        }
+      }
+    },
+    "OrganizationReportingConfig": {
+      "type": "object",
+      "required": [
+        "organization_id",
+        "organization_uuid",
+        "recipients",
+        "subject",
+        "body",
+        "monthly",
+        "quarterly"
+      ],
+      "properties": {
+        "organization_id": {
+          "type": "integer",
+          "description": "Organization id",
+          "example": 123
+        },
+        "organization_uuid": {
+          "type": "string",
+          "description": "Organization UUID",
+          "example": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "example": "recipient@example.com"
+          },
+          "description": "Recipient email addresses"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Email subject line",
+          "example": "Your [report_type] dark web report for [start_date]"
+        },
+        "body": {
+          "type": "string",
+          "description": "Base64-encoded email body",
+          "example": "SGVsbG8sIHlvdXIgcmVwb3J0IGlzIHJlYWR5OiBbbGlua10="
+        },
+        "monthly": {
+          "type": "boolean",
+          "description": "Monthly report delivery enabled",
+          "example": true
+        },
+        "quarterly": {
+          "type": "boolean",
+          "description": "Quarterly report delivery enabled",
+          "example": false
+        }
+      }
+    },
+    "DomainMonitor": {
+      "type": "object",
+      "required": [
+        "id",
+        "uuid",
+        "value",
+        "organization_id",
+        "organization_uuid"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Domain monitor id"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Domain monitor UUID"
+        },
+        "value": {
+          "type": "string",
+          "description": "The monitored domain name"
+        },
+        "organization_id": {
+          "type": "integer",
+          "description": "Organization id"
+        },
+        "organization_uuid": {
+          "type": "string",
+          "description": "Organization UUID"
+        }
+      }
+    },
+    "DomainMonitorListResponse": {
+      "type": "object",
+      "required": [
+        "data",
+        "meta"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DomainMonitor"
+          }
+        },
+        "meta": {
+          "$ref": "#/definitions/Pagination"
+        }
+      }
+    },
+    "List": {
+      "type": "object",
+      "discriminator": "list",
+      "required": [
+        "self",
+        "first",
+        "last",
+        "list"
+      ],
+      "properties": {
+        "self": {
+          "type": "string",
+          "description": "URL of the current request"
+        },
+        "first": {
+          "type": "string",
+          "description": "URL of the first page of data"
+        },
+        "last": {
+          "type": "string",
+          "description": "URL of the final page of data"
+        },
+        "prev": {
+          "type": "string",
+          "description": "URL of the previous page of data"
+        },
+        "next": {
+          "type": "string",
+          "description": "URL of the next page of data"
+        }
+      }
+    },
+    "SearchFeed": {
+      "type": "object",
+      "required": [
+        "type",
+        "uuid",
+        "search_value"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The type of feed. (either 'ip', 'domain', or 'email')"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Unique identifier for this feed"
+        },
+        "search_value": {
+          "type": "string",
+          "description": "The IP, domain, or email address whose compromises will be returned"
+        }
+      }
+    },
+    "Organization": {
+      "type": "object",
+      "required": [
+        "ip_addresses",
+        "email_domains",
+        "email_addresses",
+        "compromise_count",
+        "title",
+        "uuid"
+      ],
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "Industry category for this organization"
+        },
+        "ip_addresses": {
+          "type": "array",
+          "description": "List of Search Feeds representing the IP feeds for this organization",
+          "items": {
+            "$ref": "#/definitions/SearchFeed"
+          }
+        },
+        "email_domains": {
+          "type": "array",
+          "description": "List of Search Feeds representing the domain feeds for this organization",
+          "items": {
+            "$ref": "#/definitions/SearchFeed"
+          }
+        },
+        "email_addresses": {
+          "type": "array",
+          "description": "List of Search Feeds representing the personal email feeds for this organization",
+          "items": {
+            "$ref": "#/definitions/SearchFeed"
+          }
+        },
+        "compromise_count": {
+          "type": "string",
+          "description": "Number of compromises found for this organization. May be empty if none have been found"
+        },
+        "title": {
+          "type": "string",
+          "description": "Name of the organization"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Unique identifier for this organization"
+        },
+        "reseller": {
+          "type": "string",
+          "description": "Unique identifier of the Reseller for this organization"
+        },
+        "employee_count": {
+          "type": "string",
+          "description": "The number of employees in the organization"
+        },
+        "clean_bill_of_health_email_enabled": {
+          "type": "boolean",
+          "description": "Should clean bill of health emails be sent?"
+        },
+        "clean_bill_of_health_email_destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Clean Bill of Health Destination emails"
+        },
+        "clean_bill_of_health_email_reply_to": {
+          "type": "string",
+          "description": "Clean Bill of Health reply to email"
+        },
+        "notification_preferences": {
+          "type": "string",
+          "description": "Notification preferences of the User"
+        },
+        "notification_email_addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Notification email addresses"
+        }
+      }
+    },
+    "SupplyChain": {
+      "type": "object",
+      "required": [
+        "field_ip_addresses",
+        "field_email_domains",
+        "field_industry",
+        "field_compromise_count",
+        "title",
+        "uuid"
+      ],
+      "properties": {
+        "field_industry": {
+          "type": "string",
+          "description": "Industry category for this organization"
+        },
+        "field_supply_org_type": {
+          "type": "string",
+          "description": "Supply organization type"
+        },
+        "field_ip_addresses": {
+          "type": "array",
+          "description": "List of Search Feeds representing the IP feeds for this organization",
+          "items": {
+            "$ref": "#/definitions/SearchFeed"
+          }
+        },
+        "field_email_domains": {
+          "type": "array",
+          "description": "List of Search Feeds representing the domain feeds for this organization",
+          "items": {
+            "$ref": "#/definitions/SearchFeed"
+          }
+        },
+        "field_compromise_count": {
+          "type": "string",
+          "description": "Number of compromises found for this organization. May be empty if none have been found"
+        },
+        "title": {
+          "type": "string",
+          "description": "Name of the organization"
+        },
+        "uuid": {
+          "type": "string",
+          "description": "Unique identifier for this organization"
+        }
+      }
+    },
+    "SupplyChainList": {
+      "description": "A list of supply chain organizations",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "List of Supply Chain Organizations",
+              "items": {
+                "$ref": "#/definitions/SupplyChain"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "OrganizationList": {
+      "description": "A list of organizations",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "List of Organizations",
+              "items": {
+                "$ref": "#/definitions/Organization"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveSearchList": {
+      "description": "A list of live search",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "A list of Live Search results. Returns the latest 100 compromises for the entered domain or email. Note: This endpoint has request limitations depending on partner settings",
+              "items": {
+                "$ref": "#/definitions/LiveSearch"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LiveSearch": {
+      "type": "object",
+      "required": [
+        "sort_date",
+        "email",
+        "password",
+        "domain",
+        "source",
+        "compromiseType",
+        "breach",
+        "hashType",
+        "timeline",
+        "hasPii",
+        "pii",
+        "package"
+      ],
+      "properties": {
+        "sort_date": {
+          "type": "string",
+          "description": "The date the compromise was created. Format 'Y-m-dTH:i:s.uZ'. Example: 2021-12-13T09:45:33.402Z"
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address associated with the compromise"
+        },
+        "password": {
+          "type": "string",
+          "description": "The password associated with the compromise. Note: This value is masked for security"
+        },
+        "domain": {
+          "type": "string",
+          "description": "The domain associated with the compromise"
+        },
+        "source": {
+          "type": "string",
+          "description": "The source where the compromise was found"
+        },
+        "compromiseType": {
+          "type": "string",
+          "description": "The classification or type of the compromise"
+        },
+        "breach": {
+          "type": "string",
+          "description": "The specific breach event associated with the compromise"
+        },
+        "hashType": {
+          "type": "string",
+          "description": "The type of hash used for encryption (if applicable)"
+        },
+        "timeline": {
+          "type": "object",
+          "description": "An object containing the dates related to the compromise",
+          "$ref": "#/definitions/timeLine"
+        },
+        "hasPii": {
+          "type": "boolean",
+          "description": "Indicates if Personally Identifiable Information (PII) is present"
+        },
+        "pii": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of keys indicating which types of PII were exposed"
+        },
+        "package": {
+          "type": "object",
+          "description": "An object containing the actual PII values associated with the compromise"
+        }
+      }
+    },
+    "timeLine": {
+      "type": "object",
+      "required": [
+        "found",
+        "updated",
+        "created"
+      ],
+      "properties": {
+        "found": {
+          "type": "string",
+          "description": "The date the compromise was found. Format 'Y-m-dTH:i:s.uZ'. Example: 2021-12-13T09:45:33.402Z"
+        },
+        "updated": {
+          "type": "string",
+          "description": "The date the compromise record was last updated. Format 'Y-m-dTH:i:s.uZ'. Example: 2021-12-13T09:45:33.402Z"
+        },
+        "created": {
+          "type": "string",
+          "description": "The date the compromise record was created. Format 'Y-m-dTH:i:s.uZ'. Example: 2021-12-13T09:45:33.402Z"
+        }
+      }
+    },
+    "Compromise": {
+      "type": "object",
+      "required": [
+        "uuid",
+        "occurred",
+        "detected",
+        "api",
+        "record_type",
+        "record_status",
+        "organization",
+        "password_criteria",
+        "search_record",
+        "pii_hit",
+        "synopsis_id"
+      ],
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "description": "Unique identifier for this compromise"
+        },
+        "occurred": {
+          "type": "integer",
+          "description": "The date that the compromise occurred (unix timestamp)"
+        },
+        "detected": {
+          "type": "integer",
+          "description": "The date that the compromise was detected (unix timestamp)"
+        },
+        "api": {
+          "type": "boolean",
+          "description": "Is this Compromise created from the API?"
+        },
+        "record_number": {
+          "type": "string",
+          "description": "Identifying property displayed in Dark Web ID portal"
+        },
+        "record_type": {
+          "type": "string",
+          "description": "The type of compromise. One of 'domain', 'ip', or 'email'"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source category for this compromise. Describes where the compromise was detected"
+        },
+        "origin": {
+          "type": "string",
+          "description": "The origin of the compromised credentials"
+        },
+        "record_status": {
+          "type": "integer",
+          "description": "Status of the compromise. '0' indicates 'New', '1' indicates 'In Progress', '2' indicates 'Resolved' and '3' indicates '3rd Party Tracking'"
+        },
+        "compromise": {
+          "type": "string",
+          "description": "Type category for the compromise. May contain additional data describing the compromise"
+        },
+        "password_criteria": {
+          "type": "integer",
+          "description": "Whether this compromise matches the password criteria for its organization. '1' indicates a low priority (no match), '2' indicates a high priority (match found), '3' indicates that the organization does not have password criteria setup"
+        },
+        "search_value": {
+          "type": "string",
+          "description": "The username of the compromised credentials"
+        },
+        "password": {
+          "type": "string",
+          "description": "The password of the compromised credentials"
+        },
+        "search_record": {
+          "type": "string",
+          "description": "The unique identifier for the search record that relates to this Compromise"
+        },
+        "organization": {
+          "type": "string",
+          "description": "The unique identifier for the Organization that relates to this Compromise"
+        },
+        "password_status_name": {
+          "type": "string",
+          "description": "The format the password is in. For example, 'cleartext' or 'encrypted'"
+        },
+        "hash_type": {
+          "type": "string",
+          "description": "The type of hashing algorithm used, if any at all"
+        },
+        "known_attackers": {
+          "type": "string",
+          "description": "The name of the attacker group the compromise is from"
+        },
+        "target_industries": {
+          "type": "string",
+          "description": "The name of the target industries for the compromise"
+        },
+        "reliability_score": {
+          "type": "integer",
+          "description": "How reliable this compromise record is from 0 to 100"
+        },
+        "source_locations": {
+          "type": "string",
+          "description": "URL of the page where the compromise was found"
+        },
+        "activity_title": {
+          "type": "string",
+          "description": "The title of the breach or leak event"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the breach or leak event"
+        },
+        "pii_hit": {
+          "type": "object",
+          "description": "Metadata contained in the Compromise"
+        },
+        "attribution": {
+          "$ref": "#/definitions/CompromiseAttribution",
+          "description": "Attribution of the Compromise"
+        },
+        "synopsis_id": {
+          "type": "string",
+          "description": "This is a legacy (deprecated) field, left for the backward compatibility of the API protocol today it will always have the value of an empty string"
+        }
+      }
+    },
+    "CompromiseList": {
+      "description": "A list of compromises",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "List of compromised credentials",
+              "items": {
+                "$ref": "#/definitions/Compromise"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UserList": {
+      "description": "A list of Users",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "List of Users",
+              "items": {
+                "$ref": "#/definitions/User"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "User": {
+      "type": "object",
+      "required": [
+        "uuid",
+        "occurred",
+        "detected",
+        "first_name",
+        "last_name",
+        "notification_preferences",
+        "mail"
+      ],
+      "properties": {
+        "first_name": {
+          "type": "string",
+          "description": "First name of the User"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last name of the User"
+        },
+        "phone_number": {
+          "type": "string",
+          "description": "Phone number of the User"
+        },
+        "country_code": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Country code for the phone number of the User"
+        },
+        "notification_preferences": {
+          "type": "string",
+          "description": "Notification preferences of the User"
+        },
+        "mail": {
+          "type": "string",
+          "description": "Email address of the User"
+        },
+        "active": {
+          "type": "string",
+          "description": "User status"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "client_type": {
+          "type": "string",
+          "description": "The client type of the User"
+        }
+      }
+    },
+    "ResellerList": {
+      "description": "A list of Resellers",
+      "allOf": [
+        {
+          "$ref": "#/definitions/List"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "list": {
+              "type": "array",
+              "description": "List of Resellers",
+              "items": {
+                "$ref": "#/definitions/Reseller"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Reseller": {
+      "type": "object",
+      "required": [
+        "uuid",
+        "name",
+        "domain_usage",
+        "domain_limit",
+        "search_usage",
+        "search_limit",
+        "email_usage",
+        "ip_usage"
+      ],
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "description": "Unique identifier for this feed"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the reseller"
+        },
+        "domain_usage": {
+          "type": "integer",
+          "description": "Number of domains a reseller is currently searching on"
+        },
+        "domain_limit": {
+          "type": "integer",
+          "description": "Number of domains for which reseller is currently configured"
+        },
+        "search_usage": {
+          "type": "integer",
+          "description": "Number of live searches a reseller has used this month"
+        },
+        "search_limit": {
+          "type": "integer",
+          "description": "Number of live searches a reseller is permitted per month"
+        },
+        "email_usage": {
+          "type": "integer",
+          "description": "Number of email address feeds that a reseller is currently searching on"
+        },
+        "ip_usage": {
+          "type": "integer",
+          "description": "Number of ip address feeds that a reseller is currently searching on"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Is this reseller enabled?"
+        }
+      }
+    },
+    "CompromiseAttribution": {
+      "type": "object",
+      "properties": {
+        "breachedsitecountry": {
+          "type": "string",
+          "description": "The country of the breached website"
+        },
+        "breachedsector": {
+          "type": "string",
+          "description": "The sector of the breached website"
+        },
+        "hacker": {
+          "type": "string",
+          "description": "The hacker involved in the compromise"
+        },
+        "hackergroup": {
+          "type": "string",
+          "description": "The hacker group involved in the compromise"
+        },
+        "passwordstatus": {
+          "type": "string",
+          "description": "The password status of the compromise"
+        },
+        "hackingoperation": {
+          "type": "string",
+          "description": "The hacking operation of the compromise"
+        },
+        "motivation": {
+          "type": "string",
+          "description": "The motivation behind the compromise"
+        },
+        "malwarestrainname": {
+          "type": "string",
+          "description": "The strain of the malware related to the compromise"
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "organization",
+      "description": "Organization Operations"
+    },
+    {
+      "name": "supplychain",
+      "description": "Supply Chain Operations"
+    },
+    {
+      "name": "compromise",
+      "description": "Compromise Operations"
+    },
+    {
+      "name": "user",
+      "description": "User Operations"
+    },
+    {
+      "name": "livesearch",
+      "description": "Live data search"
+    },
+    {
+      "name": "reporting",
+      "description": "Reporting Operations"
+    },
+    {
+      "name": "monitor",
+      "description": "Domain Monitoring Operations"
+    }
+  ],
+  "swagger": "2.0"
+}
