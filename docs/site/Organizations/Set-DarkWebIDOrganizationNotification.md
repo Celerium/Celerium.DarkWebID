@@ -24,7 +24,7 @@ Replaces the notification preferences of an organization
 Set-DarkWebIDOrganizationNotification [-OrganizationId] <int> [-NotificationPreference] <string>
  [-CleanBillEmail] <bool> [[-NotificationDateFormat] <string>]
  [[-NotificationEmailAddress] <string[]>] [[-CleanBillEmailAddress] <string[]>]
- [[-CleanBillEmailReplyTo] <string>] [-WhatIf] [-Confirm]
+ [[-CleanBillEmailReplyTo] <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

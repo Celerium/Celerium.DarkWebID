@@ -22,7 +22,7 @@ Creates a new organization
 
 ```
 New-DarkWebIDOrganization [-Title] <string> [-Industry] <string> [-EmployeeCount] <string>
- [[-SupplyChain] <bool>] [-WhatIf] [-Confirm]
+ [[-SupplyChain] <bool>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

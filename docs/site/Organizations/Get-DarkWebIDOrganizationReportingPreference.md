@@ -21,7 +21,7 @@ Gets the report content preferences of an organization
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDOrganizationReportingPreference [-OrganizationId] <int> [-Raw]
+Get-DarkWebIDOrganizationReportingPreference [-OrganizationId] <int> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Removes the Dark Web ID base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-DarkWebIDBaseURI [-WhatIf] [-Confirm]
+Remove-DarkWebIDBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

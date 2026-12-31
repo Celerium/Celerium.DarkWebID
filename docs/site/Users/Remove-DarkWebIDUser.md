@@ -21,7 +21,7 @@ Permanently removes a user
 ### __AllParameterSets
 
 ```
-Remove-DarkWebIDUser [-UserId] <int> [-WhatIf] [-Confirm]
+Remove-DarkWebIDUser [-UserId] <int> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

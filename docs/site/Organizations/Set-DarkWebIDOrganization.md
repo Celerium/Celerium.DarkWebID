@@ -23,6 +23,7 @@ Updates an organization
 ```
 Set-DarkWebIDOrganization [-OrganizationId] <int> [[-Title] <string>] [[-Industry] <string>]
  [[-EmployeeCount] <string>] [[-Status] <bool>] [[-SupplyChain] <bool>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

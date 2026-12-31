@@ -22,6 +22,7 @@ Removes a domain monitor from an organization
 
 ```
 Remove-DarkWebIDMonitorDomain [-OrganizationId] <int> [-DomainId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

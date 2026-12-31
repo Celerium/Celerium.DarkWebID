@@ -21,7 +21,7 @@ Permanently deletes an organization
 ### __AllParameterSets
 
 ```
-Remove-DarkWebIDOrganization [-OrganizationId] <int> [-WhatIf] [-Confirm]
+Remove-DarkWebIDOrganization [-OrganizationId] <int> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

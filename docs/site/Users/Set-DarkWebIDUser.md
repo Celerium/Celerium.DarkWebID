@@ -22,7 +22,7 @@ Updates a user
 
 ```
 Set-DarkWebIDUser [-UserId] <int> [[-FirstName] <string>] [[-LastName] <string>] [[-Role] <string>]
- [[-Status] <bool>] [-WhatIf] [-Confirm]
+ [[-Status] <bool>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

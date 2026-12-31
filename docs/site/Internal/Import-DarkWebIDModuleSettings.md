@@ -22,6 +22,7 @@ Imports the Dark Web ID BaseURI & API configuration information to the current s
 
 ```
 Import-DarkWebIDModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

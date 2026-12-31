@@ -21,7 +21,7 @@ Gets the notification preference & date format of a user
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDUserPreference [-UserId] <int> [-Raw]
+Get-DarkWebIDUserPreference [-UserId] <int> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

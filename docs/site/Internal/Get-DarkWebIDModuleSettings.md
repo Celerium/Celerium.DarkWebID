@@ -22,6 +22,7 @@ Gets the saved Dark Web ID configuration settings
 
 ```
 Get-DarkWebIDModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>] [-OpenConfigFile]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

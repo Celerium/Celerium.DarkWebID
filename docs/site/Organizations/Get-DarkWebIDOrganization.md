@@ -21,7 +21,7 @@ Gets the organizations that are directly managed by the user
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDOrganization [[-Page] <int>] [[-Limit] <int>] [-AllResults] [-Raw]
+Get-DarkWebIDOrganization [[-Page] <int>] [[-Limit] <int>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

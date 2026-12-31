@@ -21,7 +21,7 @@ Gets the notification preferences of an organization
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDOrganizationNotification [-OrganizationId] <int> [-Raw]
+Get-DarkWebIDOrganizationNotification [-OrganizationId] <int> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the automated report delivery configuration of an organization
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDReporting [-OrganizationId] <int> [-Raw]
+Get-DarkWebIDReporting [-OrganizationId] <int> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

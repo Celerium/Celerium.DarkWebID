@@ -22,6 +22,7 @@ Removes the stored Dark Web ID configuration folder
 
 ```
 Remove-DarkWebIDModuleSettings [[-ConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

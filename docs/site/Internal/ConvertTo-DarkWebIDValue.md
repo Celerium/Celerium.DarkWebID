@@ -21,7 +21,7 @@ Converts a name to the integer value that the Dark Web ID API uses
 ### __AllParameterSets
 
 ```
-ConvertTo-DarkWebIDValue [-Type] <string> [-Name] <string>
+ConvertTo-DarkWebIDValue [-Type] <string> [-Name] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

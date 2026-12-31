@@ -22,6 +22,7 @@ Updates the status of a compromise
 
 ```
 Set-DarkWebIDCompromise [-CompromiseUuid] <string> [-RecordStatus] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,13 +22,13 @@ Gets the users of the account
 
 ```
 Get-DarkWebIDUser [-Sort <string>] [-Direction <string>] [-Page <int>] [-Limit <int>] [-AllResults]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ### Get
 
 ```
-Get-DarkWebIDUser -UserUuid <string> [-Raw]
+Get-DarkWebIDUser -UserUuid <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

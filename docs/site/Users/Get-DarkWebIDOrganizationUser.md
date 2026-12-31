@@ -22,7 +22,7 @@ Gets the users of an organization
 
 ```
 Get-DarkWebIDOrganizationUser [-OrganizationId] <int> [[-Page] <int>] [[-Limit] <int>] [-AllResults]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Sets the base URI for the Dark Web ID API connection
 ### CustomUri (Default)
 
 ```
-Add-DarkWebIDBaseURI [[-BaseURI] <string>]
+Add-DarkWebIDBaseURI [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

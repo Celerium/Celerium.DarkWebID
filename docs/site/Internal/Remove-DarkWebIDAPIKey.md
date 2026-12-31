@@ -21,7 +21,7 @@ Removes the user name & password from the global variables
 ### Destroy (Default)
 
 ```
-Remove-DarkWebIDAPIKey [-WhatIf] [-Confirm]
+Remove-DarkWebIDAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

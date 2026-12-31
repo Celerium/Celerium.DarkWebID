@@ -22,7 +22,7 @@ Replaces the automated report delivery configuration of an organization
 
 ```
 Set-DarkWebIDReporting [-OrganizationId] <int> [-Recipient] <string[]> [-Subject] <string>
- [-Body] <string> [-Monthly] <bool> [-Quarterly] <bool> [-WhatIf] [-Confirm]
+ [-Body] <string> [-Monthly] <bool> [-Quarterly] <bool> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

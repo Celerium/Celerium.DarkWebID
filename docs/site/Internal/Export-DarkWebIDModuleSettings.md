@@ -22,6 +22,7 @@ Exports the Dark Web ID BaseURI & API configuration information to file
 
 ```
 Export-DarkWebIDModuleSettings [[-ConfigPath] <string>] [[-ConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -23,13 +23,13 @@ Gets the compromises of the user
 ```
 Get-DarkWebIDCompromise [-SearchRecordUuid <string[]>] [-OrganizationUuid <string[]>]
  [-BeginDate <datetime>] [-EndDate <datetime>] [-Sort <string>] [-Direction <string>] [-Page <int>]
- [-Limit <int>] [-AllResults] [-Raw]
+ [-Limit <int>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### Get
 
 ```
-Get-DarkWebIDCompromise -CompromiseUuid <string> [-Raw]
+Get-DarkWebIDCompromise -CompromiseUuid <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

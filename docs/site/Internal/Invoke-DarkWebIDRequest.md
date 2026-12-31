@@ -22,7 +22,7 @@ Makes an API request to Dark Web ID
 
 ```
 Invoke-DarkWebIDRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
- [[-Data] <Object>] [[-TimeoutSec] <int>] [-AllResults]
+ [[-Data] <Object>] [[-TimeoutSec] <int>] [-AllResults] [<CommonParameters>]
 ```
 
 ## ALIASES

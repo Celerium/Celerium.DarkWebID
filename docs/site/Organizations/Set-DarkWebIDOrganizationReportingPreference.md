@@ -24,7 +24,7 @@ Replaces the report content preferences of an organization
 Set-DarkWebIDOrganizationReportingPreference [-OrganizationId] <int> [-DateFormat] <string>
  [-ExecutiveSummary] <bool> [-BenchmarkAverages] <bool> [-Monitoring] <bool>
  [-OrganizationalCompromises] <bool> [-Breaches] <bool> [-DarkWebBenefits] <bool> [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

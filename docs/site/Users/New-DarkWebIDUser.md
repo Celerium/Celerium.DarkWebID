@@ -22,7 +22,7 @@ Creates a new user in an organization
 
 ```
 New-DarkWebIDUser [-OrganizationId] <int> [-FirstName] <string> [-LastName] <string>
- [-Email] <string> [[-Role] <string>] [-WhatIf] [-Confirm]
+ [-Email] <string> [[-Role] <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

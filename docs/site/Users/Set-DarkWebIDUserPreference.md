@@ -22,7 +22,7 @@ Sets the notification preference & date format of a user
 
 ```
 Set-DarkWebIDUserPreference [-UserId] <int> [-NotificationPreference] <string>
- [-DateFormat] <string> [-WhatIf] [-Confirm]
+ [-DateFormat] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,13 +21,13 @@ Sets your user name & password used to authenticate API calls
 ### AsPlainText (Default)
 
 ```
-Add-DarkWebIDAPIKey -UserName <string> [-ApiKey <string>]
+Add-DarkWebIDAPIKey -UserName <string> [-ApiKey <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-DarkWebIDAPIKey -UserName <string> -ApiKeySecureString <securestring>
+Add-DarkWebIDAPIKey -UserName <string> -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

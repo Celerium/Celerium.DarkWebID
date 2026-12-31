@@ -21,7 +21,7 @@ Test the Dark Web ID user name & password
 ### Test (Default)
 
 ```
-Test-DarkWebIDAPIKey [[-BaseURI] <string>]
+Test-DarkWebIDAPIKey [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

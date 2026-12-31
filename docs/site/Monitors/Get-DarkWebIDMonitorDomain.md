@@ -22,7 +22,7 @@ Gets the domain monitors of an organization
 
 ```
 Get-DarkWebIDMonitorDomain [-OrganizationId] <int> [[-Page] <int>] [[-Limit] <int>] [-AllResults]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

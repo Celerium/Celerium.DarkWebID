@@ -22,6 +22,7 @@ Adds a domain monitor to an organization
 
 ```
 New-DarkWebIDMonitorDomain [-OrganizationId] <int> [-Domain] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

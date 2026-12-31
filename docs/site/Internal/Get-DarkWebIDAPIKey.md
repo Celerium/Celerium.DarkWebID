@@ -21,7 +21,7 @@ Gets the Dark Web ID password or user name
 ### Index (Default)
 
 ```
-Get-DarkWebIDAPIKey [-AsPlainText] [-UserName]
+Get-DarkWebIDAPIKey [-AsPlainText] [-UserName] [<CommonParameters>]
 ```
 
 ## ALIASES

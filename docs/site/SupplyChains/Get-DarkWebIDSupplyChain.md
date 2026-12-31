@@ -22,13 +22,13 @@ Gets the supply chain companies of the user
 
 ```
 Get-DarkWebIDSupplyChain [-Sort <string>] [-Direction <string>] [-Page <int>] [-Limit <int>]
- [-AllResults] [-Raw]
+ [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### Get
 
 ```
-Get-DarkWebIDSupplyChain -SupplyChainUuid <string> [-Raw]
+Get-DarkWebIDSupplyChain -SupplyChainUuid <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

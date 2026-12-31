@@ -21,7 +21,7 @@ Searches the live data for an email address or domain
 ### __AllParameterSets
 
 ```
-Get-DarkWebIDLiveSearch [-Search] <string> [-AllResults] [-Raw]
+Get-DarkWebIDLiveSearch [-Search] <string> [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

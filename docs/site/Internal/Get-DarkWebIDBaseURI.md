@@ -21,7 +21,7 @@ Shows the Dark Web ID base URI
 ### Index (Default)
 
 ```
-Get-DarkWebIDBaseURI
+Get-DarkWebIDBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

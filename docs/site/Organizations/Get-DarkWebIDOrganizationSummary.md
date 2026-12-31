@@ -22,13 +22,13 @@ Gets the monitoring summary of organizations
 
 ```
 Get-DarkWebIDOrganizationSummary [-Sort <string>] [-Direction <string>] [-Page <int>] [-Limit <int>]
- [-AllResults] [-Raw]
+ [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### Get
 
 ```
-Get-DarkWebIDOrganizationSummary -OrganizationUuid <string> [-Raw]
+Get-DarkWebIDOrganizationSummary -OrganizationUuid <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES
