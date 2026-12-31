@@ -36,7 +36,7 @@ nav_order: 1
 <br />
 <div align="center">
   <a href="https://www.darkwebid.com">
-    <img src="https://raw.githubusercontent.com/Celerium/Celerium.DarkWebID/refs/heads/main/.github/images/PoSHGitHub_Celerium.DarkWebID.png" alt="Logo" width="200">
+    <img src="https://raw.githubusercontent.com/Celerium/Celerium.DarkWebID/refs/heads/main/.github/images/PoSHGitHub_Celerium.DarkWebID.png" alt="Logo">
   </a>
 
   <p align="center">
